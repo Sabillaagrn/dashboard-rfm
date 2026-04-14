@@ -4,34 +4,16 @@
 
 Project ini bertujuan untuk melakukan analisis data transaksi pelanggan guna memahami pola perilaku pelanggan serta mengidentifikasi pelanggan dengan nilai tinggi menggunakan metode **RFM (Recency, Frequency, Monetary)**.
 
-Hasil analisis kemudian divisualisasikan dalam bentuk dashboard interaktif menggunakan **Streamlit** agar lebih mudah dipahami dan dieksplorasi.
+Hasil analisis divisualisasikan dalam bentuk dashboard interaktif menggunakan **Streamlit** agar lebih mudah dipahami dan dieksplorasi.
 
 ---
 
 ## 🎯 Tujuan Analisis
 
 1. Menganalisis tren transaksi pelanggan dari waktu ke waktu
-2. Mengidentifikasi pola transaksi yang terjadi pada periode tertentu
+2. Mengidentifikasi pola transaksi pada periode tertentu
 3. Mengelompokkan pelanggan berdasarkan nilai menggunakan metode RFM
 4. Menyediakan dashboard interaktif sebagai media visualisasi data
-
----
-
-## 📊 Insight Utama
-
-### 🔹 Tren Transaksi
-
-* Transaksi pelanggan menunjukkan tren peningkatan hingga akhir 2017
-* Terdapat fluktuasi yang cukup signifikan pada tahun 2018
-* Puncak transaksi terjadi pada akhir 2017 hingga awal 2018
-* Belum ditemukan pola musiman yang konsisten
-
-### 🔹 RFM Analysis
-
-* Mayoritas pelanggan berada pada kategori nilai menengah hingga tinggi
-* Skor RFM paling dominan berada di sekitar nilai tengah (±7)
-* Pelanggan dengan nilai tinggi jumlahnya sedikit namun sangat berkontribusi
-* Pelanggan dengan skor rendah berpotensi churn dan perlu perhatian
 
 ---
 
@@ -43,8 +25,10 @@ submission/
 │   ├── dashboard.py
 │   └── main_data.csv
 ├── data/
-│   ├── data_1.csv
-│   └── data_2.csv
+│   ├── orders_dataset.csv
+│   ├── customers_dataset.csv
+│   ├── order_items_dataset.csv
+│   └── order_payments_dataset.csv
 ├── notebook.ipynb
 ├── README.md
 ├── requirements.txt
@@ -53,30 +37,47 @@ submission/
 
 ---
 
-## ⚙️ Teknologi yang Digunakan
-
-* Python
-* Pandas
-* Matplotlib
-* Streamlit
-
----
-
-## 🚀 Cara Menjalankan Dashboard
+## ⚙️ Setup Environment
 
 ### 1. Clone / Download Project
 
-Pastikan semua file berada dalam satu folder sesuai struktur.
+Download dan ekstrak folder submission ke komputer Anda.
 
-### 2. Install Dependencies
+### 2. (Opsional) Membuat Virtual Environment
 
-Jalankan perintah berikut di terminal:
+Disarankan menggunakan virtual environment agar dependensi terisolasi:
+
+```
+python -m venv venv
+```
+
+### 3. Aktivasi Virtual Environment
+
+**Windows:**
+
+```
+venv\Scripts\activate
+```
+
+**Mac/Linux:**
+
+```
+source venv/bin/activate
+```
+
+---
+
+## 📦 Install Dependencies
+
+Install semua library yang dibutuhkan dengan perintah berikut:
 
 ```
 pip install -r requirements.txt
 ```
 
-### 3. Jalankan Streamlit
+---
+
+## ▶️ Menjalankan Dashboard Secara Lokal
 
 Masuk ke folder dashboard:
 
@@ -84,15 +85,17 @@ Masuk ke folder dashboard:
 cd submission/dashboard
 ```
 
-Lalu jalankan:
+Jalankan aplikasi Streamlit:
 
 ```
-python -m streamlit run dashboard.py
+streamlit run dashboard.py
 ```
 
-### 4. Akses Dashboard
+---
 
-Buka browser dan akses:
+## 🌐 Akses Dashboard Lokal
+
+Setelah berhasil dijalankan, dashboard dapat diakses melalui browser pada alamat:
 
 ```
 http://localhost:8501
@@ -100,12 +103,39 @@ http://localhost:8501
 
 ---
 
-## 📈 Fitur Dashboard
+## 🌐 Live Dashboard (Online)
 
-* Menampilkan KPI utama (Total Transaksi, Customer, Revenue)
+Dashboard juga telah dideploy dan dapat diakses melalui link berikut:
+
+https://dashboard-rfm-sabillaagrn.streamlit.app/
+
+---
+
+## 📊 Fitur Dashboard
+
+* Menampilkan KPI utama (Total Transaksi, Total Customer, Total Revenue)
 * Visualisasi tren transaksi bulanan
+* Analisis Top Customer berdasarkan nilai transaksi
 * Analisis RFM (Recency, Frequency, Monetary)
 * Distribusi skor RFM pelanggan
+* Filter data berdasarkan rentang waktu
+
+---
+
+## 🧠 Insight Utama
+
+### 🔹 Tren Transaksi
+
+* Transaksi pelanggan menunjukkan tren peningkatan hingga akhir 2017
+* Terdapat fluktuasi yang cukup signifikan pada tahun 2018
+* Puncak transaksi terjadi pada akhir 2017 hingga awal 2018
+* Pola musiman belum terlihat secara konsisten
+
+### 🔹 RFM Analysis
+
+* Mayoritas pelanggan berada pada kategori nilai menengah
+* Pelanggan dengan nilai tinggi jumlahnya relatif sedikit namun berkontribusi besar terhadap revenue
+* Pelanggan dengan skor rendah berpotensi churn dan perlu strategi reaktivasi
 
 ---
 
@@ -113,8 +143,8 @@ http://localhost:8501
 
 ### 🔹 RFM Analysis
 
-* **Recency (R):** Seberapa lama sejak transaksi terakhir
-* **Frequency (F):** Seberapa sering pelanggan bertransaksi
+* **Recency (R):** Waktu sejak transaksi terakhir pelanggan
+* **Frequency (F):** Jumlah transaksi pelanggan
 * **Monetary (M):** Total nilai transaksi pelanggan
 
 Setiap komponen dibagi ke dalam 4 kategori (quartile), kemudian dijumlahkan untuk menghasilkan **RFM Score**.
@@ -123,7 +153,15 @@ Setiap komponen dibagi ke dalam 4 kategori (quartile), kemudian dijumlahkan untu
 
 ## 📌 Kesimpulan
 
-Analisis menunjukkan bahwa sebagian besar pelanggan memiliki nilai yang cukup baik dengan distribusi dominan pada kategori menengah. Meskipun demikian, hanya sebagian kecil pelanggan yang benar-benar bernilai tinggi sehingga perlu strategi khusus untuk mempertahankan mereka. Selain itu, pola transaksi menunjukkan fluktuasi yang cukup tinggi sehingga diperlukan analisis lanjutan untuk memahami faktor yang memengaruhi perubahan tersebut.
+Analisis menunjukkan bahwa sebagian besar pelanggan berada pada kategori menengah, dengan hanya sebagian kecil pelanggan bernilai tinggi yang memberikan kontribusi signifikan terhadap pendapatan. Oleh karena itu, strategi bisnis perlu difokuskan pada mempertahankan pelanggan bernilai tinggi serta meningkatkan engagement pelanggan dengan nilai rendah.
+
+Selain itu, tren transaksi yang fluktuatif menunjukkan perlunya analisis lanjutan untuk memahami faktor-faktor yang memengaruhi perubahan perilaku pelanggan.
+
+---
+
+## 🚀 Deployment (Opsional)
+
+Dashboard dideploy menggunakan Streamlit Cloud dan link deployment juga disertakan dalam file `url.txt`.
 
 ---
 
@@ -131,9 +169,3 @@ Analisis menunjukkan bahwa sebagian besar pelanggan memiliki nilai yang cukup ba
 
 Sabilla Anggraeni
 Mahasiswa Teknik Informatika
-
----
-
-## 🔗 Catatan
-
-File `url.txt` akan berisi link dashboard apabila telah dilakukan deployment menggunakan Streamlit Cloud.
