@@ -21,7 +21,7 @@ st.divider()
 # =========================
 @st.cache_data
 def load_data():
-    df = pd.read_csv("dashboard/main_data.csv")
+    df = pd.read_csv("main_data.csv")
     df['order_date'] = pd.to_datetime(df['order_date'])
     return df
 
